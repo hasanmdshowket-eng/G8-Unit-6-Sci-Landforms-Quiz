@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Science: Landforms & Water Bodies</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THEME: EARTH & OCEAN --- */
+        :root {
+            --earth-green: #15803d; 
+            --ocean-blue: #0369a1;
+            --sand-gold: #d97706;
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --font-main: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            /* Gradient: Land to Sea */
+            background: linear-gradient(180deg, #0f172a 0%, #0369a1 60%, #15803d 100%);
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: var(--glass-white);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            width: 95%;
+            max-width: 1100px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Typography */
+        h1, h2, h3 { letter-spacing: -0.02em; }
+
+        /* Inputs */
+        .academic-input {
+            width: 100%; padding: 14px;
+            border: 2px solid #cbd5e1; border-radius: 8px;
+            font-family: var(--font-main); font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        .academic-input:focus {
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.15);
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to right, #0369a1, #0284c7);
+            color: white; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 0.05em; transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        /* MCQ Options */
+        .option-card {
+            background: #f1f5f9; border: 2px solid #e2e8f0;
+            border-radius: 10px; padding: 16px;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .option-card:hover {
+            border-color: var(--ocean-blue); background: #e0f2fe;
+        }
+        .option-card.selected {
+            background: var(--ocean-blue); color: white;
+            border-color: var(--ocean-blue); transform: scale(1.01);
+        }
+        .option-letter {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: white; color: var(--ocean-blue);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; border: 2px solid var(--ocean-blue);
+        }
+
+        /* Visual Diagrams (CSS) */
+        .geo-shape {
+            width: 120px; height: 80px; margin: 0 auto; position: relative;
+        }
+        .mountain {
+            border-left: 60px solid transparent; border-right: 60px solid transparent;
+            border-bottom: 80px solid #4b5563;
+        }
+        .hill {
+            background: #16a34a; border-radius: 50% 50% 0 0;
+            width: 100px; height: 50px; margin-top: 30px;
+        }
+        .water-body {
+            background: linear-gradient(180deg, #38bdf8 0%, #0369a1 100%);
+            width: 100%; height: 100%; border-radius: 50%;
+        }
+        
+        /* Timers */
+        .timer-track { height: 8px; background: #e2e8f0; width: 100%; }
+        .timer-fill { height: 100%; background: var(--ocean-blue); transition: width 1s linear; }
+        .timer-critical { background: #dc2626; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media print { .no-print { display: none; } .glass-panel { box-shadow: none; border: 1px solid #000; } }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- SCREEN 1: START -->
+    <div id="screen-start" class="glass-panel p-10 text-center">
+        <div class="mb-8 border-b-2 border-slate-200 pb-6">
+            <div class="flex justify-center gap-4 mb-4 text-5xl">
+                <i class="fas fa-mountain text-green-700"></i>
+                <i class="fas fa-water text-blue-600"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-slate-800 mb-2">Landforms & Bodies of Water</h1>
+            <h2 class="text-2xl text-slate-600">Grade 8 Bilingual Science</h2>
+            <p class="text-gray-500 mt-2 italic">18 Minutes • 35 Questions • Forward Navigation Only</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-left max-w-4xl mx-auto items-center">
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                <h3 class="font-bold text-blue-900 mb-4 text-lg border-b border-blue-200 pb-2">
+                    <i class="fas fa-stopwatch mr-2"></i>Timing Protocol
+                </h3>
+                <ul class="space-y-3 text-sm text-gray-700">
+                    <li class="flex justify-between"><span><i class="fas fa-clock text-blue-500 mr-2"></i>Total Time:</span> <strong>18:00</strong></li>
+                    <li class="flex justify-between"><span><i class="fas fa-list-ol text-blue-500 mr-2"></i>MCQ Time:</span> <strong>28 sec/q</strong></li>
+                    <li class="flex justify-between"><span><i class="fas fa-keyboard text-blue-500 mr-2"></i>Short Ans Time:</span> <strong>38 sec/q</strong></li>
+                    <li class="mt-2 text-xs text-red-600 font-bold">*Auto-advance enabled when timer hits zero.</li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2">Student Name (ชื่อ-นามสกุล)</label>
+                    <input type="text" id="studentName" class="academic-input" placeholder="Enter Full Name">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2">Student Number (เลขที่)</label>
+                    <input type="text" id="studentID" class="academic-input" placeholder="e.g., 15">
+                </div>
+                <button onclick="startExam()" class="btn w-full py-4 rounded-lg text-xl shadow-xl mt-4">
+                    Begin Assessment <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: EXAM -->
+    <div id="screen-exam" class="glass-panel hidden flex-col h-[90vh]">
+        <!-- Top Bar -->
+        <div class="bg-slate-800 text-white p-4 flex justify-between items-center z-10 shadow-md">
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest">Question</span>
+                    <span class="text-2xl font-bold text-sky-400">
+                        <span id="q-current">1</span><span class="text-slate-500 text-lg">/35</span>
+                    </span>
+                </div>
+                <div class="h-8 w-px bg-slate-600 mx-2"></div>
+                <div id="q-badge" class="bg-slate-700 px-3 py-1 rounded text-sm font-bold border border-slate-600 text-sky-200">
+                    MCQ
+                </div>
+            </div>
+
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-slate-400">Question Timer</div>
+                    <div id="timer-q" class="text-2xl font-mono font-bold text-white">00:28</div>
+                </div>
+                <div class="text-right border-l border-slate-600 pl-6">
+                    <div class="text-[10px] uppercase text-slate-400">Global Timer</div>
+                    <div id="timer-global" class="text-xl font-mono text-yellow-400">18:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Bar -->
+        <div class="timer-track">
+            <div id="timer-bar" class="timer-fill w-full"></div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- Left: Question & Input -->
+            <div class="flex-1 p-8 bg-white overflow-y-auto relative">
+                <h2 id="q-text" class="text-2xl font-bold text-slate-900 mb-8 leading-snug">Loading...</h2>
+                <div id="input-container" class="max-w-3xl space-y-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+
+            <!-- Right: Visual Reference (Dynamic) -->
+            <div class="w-full md:w-1/3 bg-slate-50 border-l border-slate-200 p-6 flex flex-col items-center justify-center text-center">
+                <div id="visual-icon" class="mb-4 text-6xl text-slate-300">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3 class="font-bold text-slate-700 mb-1">Visual Context</h3>
+                <p class="text-sm text-slate-500" id="visual-text">Relevant diagram appears here.</p>
+                
+                <div class="mt-8 w-full border-t pt-4">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">Key Vocabulary</h4>
+                    <div id="vocab-hint" class="text-sm font-serif italic text-slate-600 bg-white p-2 rounded border">
+                        -
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 bg-white border-t border-gray-200 flex justify-end">
+            <button onclick="nextQuestion()" class="btn py-3 px-8 rounded shadow-lg text-lg flex items-center">
+                Submit Answer <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: REPORT -->
+    <div id="screen-report" class="glass-panel hidden p-8 h-[95vh] overflow-y-auto">
+        <div id="report-content">
+            <div class="border-b-4 border-slate-800 pb-6 mb-8 text-center">
+                <h1 class="text-3xl font-bold text-slate-900 uppercase">Grading Report</h1>
+                <p class="text-lg text-gray-600">Landforms & Bodies of Water</p>
+                <div class="flex justify-between items-center mt-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div><p class="text-xs text-gray-500 uppercase">Student</p><p class="text-xl font-bold text-slate-900" id="rpt-name">-</p></div>
+                    <div class="text-right"><p class="text-xs text-gray-500 uppercase">Score</p><p class="text-4xl font-bold text-blue-900" id="rpt-score">0/35</p></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-slate-700 mb-4 text-center">Topic Proficiency</h4>
+                    <canvas id="topicChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                        <h4 class="font-bold text-green-800">Strengths</h4>
+                        <p id="txt-strengths" class="text-sm text-green-900 mt-1">Analyzing...</p>
+                    </div>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
+                        <h4 class="font-bold text-amber-800">Areas for Improvement</h4>
+                        <p id="txt-weakness" class="text-sm text-amber-900 mt-1">Analyzing...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hidden Table for Export -->
+            <div class="hidden"><table id="export-table"></table></div>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-4 no-print pb-8">
+            <button onclick="downloadWord()" class="btn py-3 px-6 rounded shadow-lg bg-blue-900"><i class="fas fa-file-word mr-2"></i> Download Report</button>
+            <button onclick="location.reload()" class="bg-gray-600 text-white py-3 px-6 rounded hover:bg-gray-700">New Assessment</button>
+        </div>
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+        // --- DATASET: 35 Questions ---
+        // Pacing: MCQ=28s, Short=38s (Total ~18 mins)
+        const questions = [
+            // MCQs (Section A)
+            { id: 1, type: 'mcq', topic: 'Geography Facts', q: 'How many continents are there on Earth?', options: ['5', '6', '7', '8'], key: 'C', expl: 'Asia, Africa, N. America, S. America, Antarctica, Europe, Australia.', icon: 'fa-globe' },
+            { id: 2, type: 'mcq', topic: 'Geography Facts', q: 'Which is the largest continent in the world?', options: ['Africa', 'Asia', 'North America', 'Antarctica'], key: 'B', expl: 'Asia is the largest landmass.', icon: 'fa-globe-asia' },
+            { id: 3, type: 'mcq', topic: 'Water Bodies', q: 'Approximately how much of the Earth’s surface is covered by oceans?', options: ['30%', '50%', '70%', '90%'], key: 'C', expl: 'Oceans cover about 70-71% of the surface.', icon: 'fa-water' },
+            { id: 4, type: 'mcq', topic: 'Water Bodies', q: 'Which ocean is the largest and deepest?', options: ['Atlantic', 'Indian', 'Pacific', 'Arctic'], key: 'C', expl: 'The Pacific Ocean is the largest.', icon: 'fa-water' },
+            { id: 5, type: 'mcq', topic: 'Landforms', q: 'What is a landform that is high with steep sides and a peak?', options: ['Hill', 'Plateau', 'Valley', 'Mountain'], key: 'D', expl: 'Mountains have high peaks and steep sides.', icon: 'fa-mountain' },
+            { id: 6, type: 'mcq', topic: 'Landforms', q: 'A low area of land found between hills or mountains is called a:', options: ['Valley', 'Plain', 'Plateau', 'Peak'], key: 'A', expl: 'Valleys are low points between higher ground.', icon: 'fa-road' },
+            { id: 7, type: 'mcq', topic: 'Landforms', q: 'Which landform is described as "flat on top" like a table?', options: ['Mountain', 'Hill', 'Plateau', 'Plain'], key: 'C', expl: 'Plateaus are raised but flat.', icon: 'fa-layer-group' },
+            { id: 8, type: 'mcq', topic: 'Landforms', q: 'Main difference between a mountain and a hill?', options: ['Hill is higher', 'Mountain is steeper/higher', 'Hill has sharp peak', 'Mountains made of sand'], key: 'B', expl: 'Mountains are generally larger and steeper.', icon: 'fa-chart-area' },
+            { id: 9, type: 'mcq', topic: 'Geology', q: 'How are some mountains formed?', options: ['Rain', 'Wind', 'Tectonic plates pushing', 'Rivers cutting'], key: 'C', expl: 'Tectonic collision forms fold mountains.', icon: 'fa-arrows-to-circle' },
+            { id: 10, type: 'mcq', topic: 'Landforms', q: 'What is a large area of flat land with no hills or mountains called?', options: ['Valley', 'Plain', 'Island', 'Peninsula'], key: 'B', expl: 'Plains are large flat areas.', icon: 'fa-minus' },
+            { id: 11, type: 'mcq', topic: 'Landforms', q: 'Which landform is completely surrounded by water on all sides?', options: ['Peninsula', 'Isthmus', 'Island', 'Coast'], key: 'C', expl: 'Islands are surrounded by water.', icon: 'fa-bullseye' },
+            { id: 12, type: 'mcq', topic: 'Landforms', q: 'Italy and Florida are examples of which landform?', options: ['Island', 'Isthmus', 'Peninsula', 'Valley'], key: 'C', expl: 'They stick out into water (Peninsulas).', icon: 'fa-map-pin' },
+            { id: 13, type: 'mcq', topic: 'Landforms', q: 'A peninsula has water on how many sides?', options: ['1', '2', '3', '4'], key: 'C', expl: '3 sides water, 1 side land.', icon: 'fa-shapes' },
+            { id: 14, type: 'mcq', topic: 'Landforms', q: 'What is an "Isthmus"?', options: ['Narrow strip connecting land', 'Land surrounded by water', 'High mountain', 'Deep hole'], key: 'A', expl: 'An isthmus bridges two larger lands.', icon: 'fa-link' },
+            { id: 15, type: 'mcq', topic: 'Geography Facts', q: 'Which famous isthmus connects North and South America?', options: ['Kra', 'Panama', 'Suez', 'Florida'], key: 'B', expl: 'The Isthmus of Panama.', icon: 'fa-map' },
+            { id: 16, type: 'mcq', topic: 'Water Bodies', q: 'Where does a river usually begin?', options: ['Ocean', 'Valley', 'High ground/Mountains', 'Lake'], key: 'C', expl: 'Source is usually high ground.', icon: 'fa-arrow-up' },
+            { id: 17, type: 'mcq', topic: 'Physics', q: 'Why does river water flow downwards?', options: ['Wind', 'Gravity', 'Sun', 'Fish'], key: 'B', expl: 'Gravity pulls water to lower levels.', icon: 'fa-arrow-down' },
+            { id: 18, type: 'mcq', topic: 'Water Bodies', q: 'What is the water in a river called?', options: ['Salt water', 'Fresh water', 'Ocean water', 'Heavy water'], key: 'B', expl: 'Rivers are typically fresh water.', icon: 'fa-tint' },
+            { id: 19, type: 'mcq', topic: 'Water Bodies', q: 'Body of water surrounded by land, larger than a pond?', options: ['Ocean', 'River', 'Lake', 'Puddle'], key: 'C', expl: 'A Lake.', icon: 'fa-circle' },
+            { id: 20, type: 'mcq', topic: 'Water Bodies', q: 'An estuary is a place where:', options: ['River starts', 'River meets sea', 'Volcano erupts', 'Rivers join'], key: 'B', expl: 'Estuary = River mouth at sea.', icon: 'fa-code-branch' },
+            { id: 21, type: 'mcq', topic: 'Water Bodies', q: 'Why is estuary water special?', options: ['Pure fresh', 'Pure salt', 'Very hot', 'Mix of fresh/salt'], key: 'D', expl: 'Brackish water (mix).', icon: 'fa-vial' },
+            { id: 22, type: 'mcq', topic: 'Ecology', q: 'Why is water in an estuary rich in life?', options: ['Deep/Dark', 'Shallow/Sunlight', 'No animals', 'Frozen'], key: 'B', expl: 'Sunlight promotes plant growth.', icon: 'fa-leaf' },
+            { id: 23, type: 'mcq', topic: 'Geography Facts', q: 'Greenland is an example of which landform?', options: ['Continent', 'Island', 'Peninsula', 'Isthmus'], key: 'B', expl: 'Largest island.', icon: 'fa-snowflake' },
+            { id: 24, type: 'mcq', topic: 'Geography Facts', q: 'The Great Salt Lake is famous because:', options: ['Fresh water', 'In Thailand', 'Contains salt', 'Deepest'], key: 'C', expl: 'It is a hypersaline lake.', icon: 'fa-salt-shaker' },
+            { id: 25, type: 'mcq', topic: 'Geology', q: 'Which natural force can wear down mountains?', options: ['Erosion', 'Sunlight', 'Trees', 'Clouds'], key: 'A', expl: 'Erosion by wind and water.', icon: 'fa-wind' },
+            // Short Answers (Section B)
+            { id: 26, type: 'text', topic: 'Geography Facts', q: 'How many oceans are traditionally divided on Earth?', key: '5', expl: 'Arctic, Atlantic, Indian, Pacific, Southern.', icon: 'fa-water' },
+            { id: 27, type: 'text', topic: 'Geography Facts', q: 'Name the smallest continent.', key: 'Australia', expl: 'Australia is the smallest.', icon: 'fa-globe-asia' },
+            { id: 28, type: 'text', topic: 'Landforms', q: 'What do we call the low area between two mountains?', key: 'Valley', expl: 'A valley.', icon: 'fa-road' },
+            { id: 29, type: 'text', topic: 'Water Bodies', q: 'What type of water is found in the oceans? (Fresh or Salt)', key: 'Salt', expl: 'Oceans are saltwater.', icon: 'fa-shaker' },
+            { id: 30, type: 'text', topic: 'Landforms', q: 'Narrow strip of land connecting two larger land masses?', key: 'Isthmus', expl: 'An Isthmus.', icon: 'fa-link' },
+            { id: 31, type: 'text', topic: 'Landforms', q: 'If land has water on 3 sides, what is it called?', key: 'Peninsula', expl: 'A Peninsula.', icon: 'fa-shapes' },
+            { id: 32, type: 'text', topic: 'Physics', q: 'What force pulls river water from high to low ground?', key: 'Gravity', expl: 'Gravity.', icon: 'fa-arrow-down' },
+            { id: 33, type: 'text', topic: 'Water Bodies', q: 'Is a pond larger or smaller than a lake?', key: 'Smaller', expl: 'Ponds are smaller.', icon: 'fa-compress' },
+            { id: 34, type: 'text', topic: 'Geography Facts', q: 'Name the continent that is also a country.', key: 'Australia', expl: 'Australia.', icon: 'fa-globe-asia' },
+            { id: 35, type: 'text', topic: 'Water Bodies', q: 'What is the area called where a river meets the ocean?', key: 'Estuary', expl: 'Estuary.', icon: 'fa-code-branch' }
+        ];
+
+        // --- STATE ---
+        let currentQ = 0;
+        let answers = new Array(35).fill(null);
+        let globalTime = 1080; // 18 mins in seconds
+        let qTime = 0;
+        let globalInt, qInt;
+        let selectedMCQ = null;
+
+        // --- CORE FUNCTIONS ---
+        function startExam() {
+            const name = document.getElementById('studentName').value;
+            const id = document.getElementById('studentID').value;
+            if(!name || !id) { alert("Please enter Student Name and Number."); return; }
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-exam').classList.remove('hidden');
+            document.getElementById('screen-exam').classList.add('flex');
+            
+            startGlobalTimer();
+            loadQuestion(0);
+        }
+
+        function loadQuestion(index) {
+            currentQ = index;
+            selectedMCQ = null;
+            const q = questions[index];
+
+            // UI Updates
+            document.getElementById('q-current').innerText = index + 1;
+            document.getElementById('q-badge').innerText = q.type === 'mcq' ? 'Multiple Choice' : 'Short Answer';
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('visual-icon').className = `mb-4 text-6xl text-slate-300 fas ${q.icon}`;
+            document.getElementById('visual-text').innerText = `Topic: ${q.topic}`;
+            document.getElementById('vocab-hint').innerText = q.type === 'mcq' ? 'Select ONE option.' : 'Type 1-2 words.';
+
+            // Render Input
+            const container = document.getElementById('input-container');
+            container.innerHTML = '';
+
+            if(q.type === 'mcq') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+                q.options.forEach((opt, i) => {
+                    const letter = ['A','B','C','D'][i];
+                    grid.innerHTML += `
+                        <div class="option-card" onclick="selectMCQ(this, '${letter}')">
+                            <div class="option-letter">${letter}</div>
+                            <div class="text-lg font-bold text-slate-700">${opt}</div>
+                        </div>
+                    `;
+                });
+                container.appendChild(grid);
+            } else {
+                container.innerHTML = `<input type="text" id="text-ans" class="academic-input text-2xl" placeholder="Type answer..." autocomplete="off">`;
+                // Focus input automatically
+                setTimeout(() => document.getElementById('text-ans').focus(), 100);
+            }
+
+            // Set Timer based on type
+            const duration = q.type === 'mcq' ? 28 : 38;
+            startQuestionTimer(duration);
+        }
+
+        function selectMCQ(el, letter) {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedMCQ = letter;
+        }
+
+        function nextQuestion() {
+            // Save Answer
+            let ans = "Skipped";
+            if(questions[currentQ].type === 'mcq') {
+                if(selectedMCQ) ans = selectedMCQ;
+            } else {
+                const el = document.getElementById('text-ans');
+                if(el && el.value.trim()) ans = el.value.trim();
+            }
+            answers[currentQ] = ans;
+
+            // Navigate
+            if(currentQ < questions.length - 1) {
+                loadQuestion(currentQ + 1);
+            } else {
+                finishExam();
+            }
+        }
+
+        // --- TIMER LOGIC ---
+        function startGlobalTimer() {
+            globalInt = setInterval(() => {
+                globalTime--;
+                const m = Math.floor(globalTime / 60).toString().padStart(2, '0');
+                const s = (globalTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-global').innerText = `${m}:${s}`;
+                if(globalTime <= 0) finishExam();
+            }, 1000);
+        }
+
+        function startQuestionTimer(duration) {
+            clearInterval(qInt);
+            qTime = duration;
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = '100%';
+            bar.classList.remove('timer-critical');
+
+            qInt = setInterval(() => {
+                qTime--;
+                const m = Math.floor(qTime / 60).toString().padStart(2, '0');
+                const s = (qTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-q').innerText = `${m}:${s}`;
+                
+                const pct = (qTime / duration) * 100;
+                bar.style.width = `${pct}%`;
+                
+                if(qTime < 10) bar.classList.add('timer-critical');
+                if(qTime <= 0) {
+                    clearInterval(qInt);
+                    nextQuestion(); // Auto-advance
+                }
+            }, 1000);
+        }
+
+        function finishExam() {
+            clearInterval(globalInt);
+            clearInterval(qInt);
+            // Capture last answer if timer expired on last Q
+            if(answers[currentQ] === null) {
+                 if(questions[currentQ].type === 'mcq') answers[currentQ] = selectedMCQ || "Skipped";
+                 else answers[currentQ] = document.getElementById('text-ans').value.trim() || "Skipped";
+            }
+
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('screen-report').classList.remove('hidden');
+            calculateResults();
+        }
+
+        // --- REPORTING ---
+        function calculateResults() {
+            document.getElementById('rpt-name').innerText = document.getElementById('studentName').value;
+            let score = 0;
+            const topicStats = {};
+
+            answers.forEach((ans, i) => {
+                const q = questions[i];
+                if(!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+                topicStats[q.topic].total++;
+
+                let isCorrect = false;
+                if(q.type === 'mcq') {
+                    isCorrect = ans === q.key;
+                } else {
+                    // Loose matching
+                    const user = ans.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const correct = q.key.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    if(user === correct || (correct.length > 3 && user.includes(correct))) isCorrect = true;
+                }
+
+                if(isCorrect) {
+                    score++;
+                    topicStats[q.topic].correct++;
+                }
+            });
+
+            document.getElementById('rpt-score').innerText = `${score}/35`;
+
+            // Chart
+            const ctx = document.getElementById('topicChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(topicStats),
+                    datasets: [{
+                        label: 'Accuracy %',
+                        data: Object.keys(topicStats).map(k => (topicStats[k].correct / topicStats[k].total) * 100),
+                        backgroundColor: '#0369a1',
+                        borderRadius: 4
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            // Feedback
+            const pct = (score / 35) * 100;
+            const strEl = document.getElementById('txt-strengths');
+            const wkEl = document.getElementById('txt-weakness');
+
+            if(pct > 80) strEl.innerText = "Excellent understanding of geography and water bodies.";
+            else strEl.innerText = "Good foundation, consider reviewing specific landform definitions.";
+
+            wkEl.innerText = "Review the 'Answer Explanation' column in the downloaded report.";
+        }
+
+        // --- EXPORT ---
+        function downloadWord() {
+            const name = document.getElementById('studentName').value;
+            const score = document.getElementById('rpt-score').innerText;
+            
+            let rows = '';
+            answers.forEach((ans, i) => {
+                const q = questions[i];
+                let isCorrect = false;
+                if(q.type === 'mcq') isCorrect = ans === q.key;
+                else {
+                    const user = ans.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const key = q.key.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    if(user === key || user.includes(key)) isCorrect = true;
+                }
+
+                rows += `
+                    <tr>
+                        <td style="border:1px solid #000; padding:5px;">${i+1}</td>
+                        <td style="border:1px solid #000; padding:5px;">${q.topic}</td>
+                        <td style="border:1px solid #000; padding:5px;">${q.key}</td>
+                        <td style="border:1px solid #000; padding:5px; color:${isCorrect?'green':'red'}">${ans}</td>
+                        <td style="border:1px solid #000; padding:5px; font-size:10px;">${q.expl}</td>
+                    </tr>`;
+            });
+
+            const html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Report</title>
+                <style>body{font-family:'Times New Roman';} table{width:100%; border-collapse:collapse;}</style>
+                </head><body>
+                <h1>Grade 8 Science: Landforms & Water</h1>
+                <p><strong>Student:</strong> ${name}</p>
+                <p><strong>Score:</strong> ${score}</p>
+                <table style="margin-top:20px;">
+                    <tr style="background:#eee;"><th>Q</th><th>Topic</th><th>Key</th><th>Your Ans</th><th>Explanation</th></tr>
+                    ${rows}
+                </table></body></html>
+            `;
+
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Geography_Report_${name}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
